@@ -208,8 +208,24 @@ public final class EstiloUI {
         scroll.getHorizontalScrollBar().setUnitIncrement(16);
     }
 
-    /** Genera el icono cuadrado de la aplicación (para la barra de tareas). */
+    /** Genera el icono cuadrado de la aplicación (para la barra de tareas y barra superior). */
     public static BufferedImage iconoAplicacion(int tamano) {
+        try (java.io.InputStream is = EstiloUI.class.getResourceAsStream("/imagenes/NESTLE.png")) {
+            if (is != null) {
+                BufferedImage original = javax.imageio.ImageIO.read(is);
+                if (original != null) {
+                    BufferedImage escalado = new BufferedImage(tamano, tamano, BufferedImage.TYPE_INT_ARGB);
+                    Graphics2D g = escalado.createGraphics();
+                    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g.drawImage(original, 0, 0, tamano, tamano, null);
+                    g.dispose();
+                    return escalado;
+                }
+            }
+        } catch (Exception ignored) {
+            // Si falla la carga del recurso, se usa el icono generado por defecto.
+        }
         BufferedImage imagen = new BufferedImage(tamano, tamano, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = imagen.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);

@@ -17,7 +17,7 @@ public class PanelUsuarios extends JPanel {
     private final JTextField txtNombres = new JTextField(14);
     private final JTextField txtApellidos = new JTextField(14);
     private final JTextField txtUserName = new JTextField(14);
-    private final JTextField txtPassword = new JTextField(14);
+    private final JPasswordField txtPassword = new JPasswordField(14);
     private final JComboBox<String> cbRol = new JComboBox<>();
     private final JComboBox<String> cbEstadoUsuario = new JComboBox<>(new String[]{"ACTIVO", "INACTIVO"});
     private final JButton btnRegistrarUsuario = new JButton("Registrar usuario");
@@ -199,7 +199,7 @@ public class PanelUsuarios extends JPanel {
     public JTextField getTxtNombres() { return txtNombres; }
     public JTextField getTxtApellidos() { return txtApellidos; }
     public JTextField getTxtUserName() { return txtUserName; }
-    public JTextField getTxtPassword() { return txtPassword; }
+    public JPasswordField getTxtPassword() { return txtPassword; }
     public JComboBox<String> getCbRol() { return cbRol; }
     public JComboBox<String> getCbEstadoUsuario() { return cbEstadoUsuario; }
     public JTextField getTxtNombreRol() { return txtNombreRol; }

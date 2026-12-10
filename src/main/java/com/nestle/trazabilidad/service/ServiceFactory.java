@@ -3,6 +3,7 @@ package com.nestle.trazabilidad.service;
 /** Fábrica centralizada para obtener instancias de los servicios. */
 public final class ServiceFactory {
 
+    private static final AutenticacionService autenticacionService = new AutenticacionService();
     private static final RolService rolService = new RolService();
     private static final UsuarioService usuarioService = new UsuarioService();
     private static final PermisoService permisoService = new PermisoService();
@@ -23,6 +24,7 @@ public final class ServiceFactory {
 
     private ServiceFactory() {}
 
+    public static AutenticacionService autenticacion() { return autenticacionService; }
     public static RolService rol() { return rolService; }
     public static UsuarioService usuario() { return usuarioService; }
     public static PermisoService permiso() { return permisoService; }

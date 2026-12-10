@@ -55,6 +55,7 @@ public class PanelControlesCalidad extends JPanel {
 
         add(form, BorderLayout.NORTH);
         add(new JScrollPane(tabla), BorderLayout.CENTER);
+        VistaUtil.precargarUsuario(txtIdUsuario);
     }
 
     public void setLotes(List<String> etiquetas) {

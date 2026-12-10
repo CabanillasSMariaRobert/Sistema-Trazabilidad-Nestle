@@ -65,6 +65,7 @@ public class PanelDesviaciones extends JPanel {
 
         tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         add(new JScrollPane(tabla), BorderLayout.CENTER);
+        VistaUtil.precargarUsuario(txtIdUsuario);
 
         JPanel acciones = new JPanel(new FlowLayout(FlowLayout.LEFT));
         acciones.add(new JLabel("Nuevo estado:"));

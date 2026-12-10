@@ -43,6 +43,7 @@ public class PanelAlertas extends JPanel {
         agregarCampo(formulario, gbc, 2, "Descripción:", txtDescripcion);
         agregarCampo(formulario, gbc, 3, "Fecha emisión (AAAA-MM-DD):", txtFechaEmision);
         agregarCampo(formulario, gbc, 4, "ID Usuario:", txtIdUsuario);
+        com.nestle.trazabilidad.view.VistaUtil.precargarUsuario(txtIdUsuario);
 
         gbc.gridx = 0;
         gbc.gridy = 5;
@@ -111,7 +112,7 @@ public class PanelAlertas extends JPanel {
         txtOrigen.setText("");
         txtDescripcion.setText("");
         txtFechaEmision.setText("");
-        txtIdUsuario.setText("");
+        com.nestle.trazabilidad.view.VistaUtil.precargarUsuario(txtIdUsuario);
     }
 
     public JTextField getTxtNroComunicado() { return txtNroComunicado; }

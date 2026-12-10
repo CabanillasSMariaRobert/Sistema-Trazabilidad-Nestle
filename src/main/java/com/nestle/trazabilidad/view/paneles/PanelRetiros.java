@@ -93,6 +93,8 @@ public class PanelRetiros extends JPanel {
         pestanas.addTab("Recuperaciones", tablaDetallesPanel);
 
         add(pestanas, BorderLayout.CENTER);
+        VistaUtil.precargarUsuario(txtIdUsuario);
+        VistaUtil.precargarUsuario(txtIdUsuarioRec);
     }
 
     public void setAsociaciones(List<AlertasLotesEntity> asociaciones) {

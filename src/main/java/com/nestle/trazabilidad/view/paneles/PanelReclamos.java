@@ -109,6 +109,8 @@ public class PanelReclamos extends JPanel {
         add(pestanas, BorderLayout.CENTER);
 
         tablaReclamos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        VistaUtil.precargarUsuario(txtIdUsuarioRegistro);
+        VistaUtil.precargarUsuario(txtIdUsuarioAtencion);
     }
 
     public void setProductos(List<String> etiquetas) {

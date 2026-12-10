@@ -2,6 +2,7 @@ package com.nestle.trazabilidad.controller;
 
 import com.nestle.trazabilidad.entity.AlertasSanitariasEntity;
 import com.nestle.trazabilidad.enums.EstadosAlertas;
+import com.nestle.trazabilidad.security.SesionActual;
 import com.nestle.trazabilidad.service.AlertaSanitariaService;
 import com.nestle.trazabilidad.service.ServiceFactory;
 import com.nestle.trazabilidad.service.TrazabilidadService;
@@ -38,6 +39,25 @@ public class ControladorAlertas extends ControladorBase {
         } catch (SQLException e) {
             mostrarError(vista, "Error al cargar alertas", e);
         }
+    }
+
+    /**
+     * Habilita las acciones de escritura solo si el rol de la sesión tiene los
+     * permisos correspondientes. Los roles de consulta pueden ver las alertas
+     * pero no registrar, asociar ni cerrar.
+     */
+    public void aplicarPermisos() {
+        boolean puedeRegistrar = SesionActual.tienePermiso("CU-06");
+        boolean puedeAsociar = SesionActual.tienePermiso("CU-07");
+
+        vista.getBtnRegistrar().setEnabled(puedeRegistrar);
+        vista.getBtnCerrar().setEnabled(puedeRegistrar);
+        vista.getBtnAsociarLote().setEnabled(puedeAsociar);
+
+        String aviso = "Su rol solo permite consultar alertas.";
+        vista.getBtnRegistrar().setToolTipText(puedeRegistrar ? null : aviso);
+        vista.getBtnCerrar().setToolTipText(puedeRegistrar ? null : aviso);
+        vista.getBtnAsociarLote().setToolTipText(puedeAsociar ? null : aviso);
     }
 
     private void registrar() {

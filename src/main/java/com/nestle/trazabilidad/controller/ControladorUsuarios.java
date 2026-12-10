@@ -49,6 +49,11 @@ public class ControladorUsuarios extends ControladorBase {
             mostrarInformacion(vista, "Seleccione un rol.");
             return;
         }
+        String password = new String(vista.getTxtPassword().getPassword());
+        if (password.isBlank()) {
+            mostrarInformacion(vista, "Ingrese una contraseña para el nuevo usuario.");
+            return;
+        }
         try {
             RolEntity rol = new RolEntity();
             rol.setIdRol(idRol);
@@ -57,7 +62,7 @@ public class ControladorUsuarios extends ControladorBase {
             usuario.setNombres(vista.getTxtNombres().getText().trim());
             usuario.setApellidos(vista.getTxtApellidos().getText().trim());
             usuario.setUserName(vista.getTxtUserName().getText().trim());
-            usuario.setPasswordHash(vista.getTxtPassword().getText());
+            usuario.setPasswordHash(password);
             usuario.setRol(rol);
             usuario.setEstado("ACTIVO".equals(vista.getCbEstadoUsuario().getSelectedItem()));
 
@@ -83,7 +88,7 @@ public class ControladorUsuarios extends ControladorBase {
             usuario.setNombres(vista.getTxtNombres().getText().trim());
             usuario.setApellidos(vista.getTxtApellidos().getText().trim());
             usuario.setUserName(vista.getTxtUserName().getText().trim());
-            String password = vista.getTxtPassword().getText();
+            String password = new String(vista.getTxtPassword().getPassword());
             if (!password.isBlank()) {
                 usuario.setPasswordHash(password);
             }
